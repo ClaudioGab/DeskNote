@@ -212,3 +212,7 @@ Tinjau konfigurasi dan implementasi yang ada, jalankan pengujian yang tersedia, 
 ## Target platform DeskNote
 - Konfigurasi saat ini hanya menyiapkan installer Windows NSIS x64. Linux pernah diuji dengan backend tiruan menurut catatan sebelumnya. Paket Linux/macOS belum dikonfigurasi atau diverifikasi.
 - Tidak ada perubahan kode pada pemeriksaan ini. Batas harian penggunaan tidak tersedia.
+
+## Publikasi DeskNote
+- Commit 6d73f55 berhasil dikirim ke origin/main. GitHub melaporkan repositori pindah ke https://github.com/ClaudioGab/DeskNote.git. URL remote lokal masih memakai alamat lama.
+- Berikutnya verifikasi status sinkronisasi dan gunakan URL baru untuk remote lokal. Installer belum dibuat pada sesi ini.
