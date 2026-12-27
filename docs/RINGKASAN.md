@@ -1,6 +1,6 @@
-# Ringkasan StickyDesk
+# Ringkasan DeskNote
 
-StickyDesk adalah aplikasi desktop offline dengan Electron, HTML/CSS/JavaScript, Spring Boot, Maven, dan SQLite.
+DeskNote adalah aplikasi desktop offline dengan Electron, HTML/CSS/JavaScript, Spring Boot, Maven, dan SQLite.
 
 ## Kondisi saat ini
 
@@ -31,4 +31,4 @@ StickyDesk adalah aplikasi desktop offline dengan Electron, HTML/CSS/JavaScript,
 - Keputusan berikutnya adalah memilih alat installer Windows sebelum menambah dependency.
 # Installer Windows
 
-Jalankan `npm run dist:win` dari `src/frontend` setelah memasang dependency dan menyiapkan JDK 25 serta Maven. Hasilnya `src/frontend/dist/StickyDesk-Setup.exe`. Build memakai folder terpisah sehingga backend pengembangan yang masih berjalan tidak terganggu. Paket membawa Java dan JAR. Tes backend dan penyimpanan dengan runtime paket berhasil. Instalasi Windows belum diuji. Ikon masih bawaan Electron dan installer belum ditandatangani.
+Jalankan `npm run dist:win` dari `src/frontend` setelah memasang dependency dan menyiapkan JDK 25 serta Maven. Hasilnya `src/frontend/dist/DeskNote-Setup.exe`. Build memakai folder terpisah sehingga backend pengembangan yang masih berjalan tidak terganggu. Paket membawa Java dan JAR. Tes backend dan penyimpanan dengan runtime paket berhasil. Instalasi Windows belum diuji. Ikon masih bawaan Electron dan installer belum ditandatangani.

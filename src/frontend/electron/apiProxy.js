@@ -31,7 +31,7 @@ async function apiRequest({ method, path, body } = {}) {
     }
     return { ok: true, status: response.status, data };
   } catch {
-    return { ok: false, error: 'Backend tidak bisa dihubungi. Periksa log backend StickyDesk.' };
+    return { ok: false, error: 'Backend tidak bisa dihubungi. Periksa log backend DeskNote.' };
   }
 }
 

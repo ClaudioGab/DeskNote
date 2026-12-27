@@ -52,7 +52,7 @@ function createBackend({
 
   async function start() {
     if (child || stopping) throw new Error('Backend sudah dimulai atau sedang dihentikan.');
-    if (!userDataPath) throw new Error('Lokasi data StickyDesk belum tersedia.');
+    if (!userDataPath) throw new Error('Lokasi data DeskNote belum tersedia.');
     if (!fs.existsSync(jarPath)) {
       throw new Error('JAR backend belum ada. Jalankan mvn -B -f src/backend/pom.xml clean verify dari root proyek.');
     }

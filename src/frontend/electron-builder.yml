@@ -1,6 +1,6 @@
 appId: com.stickydesk.desktop
-productName: StickyDesk
-artifactName: StickyDesk-Setup.${ext}
+productName: DeskNote
+artifactName: DeskNote-Setup.${ext}
 
 directories:
   output: dist

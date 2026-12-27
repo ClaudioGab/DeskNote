@@ -10,10 +10,18 @@
  * - Start at Windows sign-in and reopen pinned notes
  */
 const path = require('path');
+const fs = require('fs');
 const { app, BrowserWindow, dialog, ipcMain, Menu, screen, Tray } = require('electron');
 const { apiRequest, setBackendUrl } = require('./apiProxy');
 const { createBackend } = require('./backend');
 const { createDesktopSettings } = require('./desktopSettings');
+
+// Pertahankan lokasi data instalasi lama setelah perubahan nama aplikasi.
+if (app.isPackaged) {
+  const dataPath = path.join(app.getPath('appData'), 'StickyDesk');
+  fs.mkdirSync(dataPath, { recursive: true });
+  app.setPath('userData', dataPath);
+}
 
 // Argumen ini hanya dipakai saat dijalankan otomatis oleh Windows.
 const HIDDEN_ARG = '--hidden';
@@ -37,7 +45,7 @@ function createMainWindow() {
     minWidth: 920,
     minHeight: 620,
     backgroundColor: '#F5F3EF',
-    title: 'StickyDesk',
+    title: 'DeskNote',
     icon: path.join(__dirname, '../build/icon.ico'),
     autoHideMenuBar: true,
     webPreferences: {
@@ -116,7 +124,7 @@ function createFloatingNoteWindow({ noteId, alwaysOnTop = false }) {
     resizable: true,
     alwaysOnTop: Boolean(alwaysOnTop),
     backgroundColor: '#FFF2AC',
-    title: 'StickyDesk Note',
+    title: 'DeskNote Note',
     icon: path.join(__dirname, '../build/icon.ico'),
     ...visibleBounds(settings.getBounds(noteId)),
     webPreferences: {
@@ -180,9 +188,9 @@ function applyAutoStart() {
 
 function createTray() {
   tray = new Tray(ICON_PATH);
-  tray.setToolTip('StickyDesk');
+  tray.setToolTip('DeskNote');
   tray.setContextMenu(Menu.buildFromTemplate([
-    { label: 'Buka StickyDesk', click: showMainWindow },
+    { label: 'Buka DeskNote', click: showMainWindow },
     { label: 'Tampilkan catatan yang di-pin', click: () => openPinnedNotes() },
     { type: 'separator' },
     {
@@ -252,7 +260,7 @@ if (!hasInstanceLock) {
       resourcesPath: app.isPackaged ? process.resourcesPath : undefined,
       onExit: (logPath) => {
         if (!quitting) {
-          dialog.showErrorBox('StickyDesk', 'Backend berhenti. Periksa log di ' + logPath);
+          dialog.showErrorBox('DeskNote', 'Backend berhenti. Periksa log di ' + logPath);
           app.quit();
         }
       }
@@ -272,7 +280,7 @@ if (!hasInstanceLock) {
       app.on('activate', showMainWindow);
     } catch (error) {
       if (!quitting) {
-        dialog.showErrorBox('StickyDesk gagal dimulai', error.message);
+        dialog.showErrorBox('DeskNote gagal dimulai', error.message);
         app.quit();
       }
     }

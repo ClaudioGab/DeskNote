@@ -191,3 +191,24 @@ Tinjau konfigurasi dan implementasi yang ada, jalankan pengujian yang tersedia, 
 - Diperbaiki: tombol pin dan tutup floating note setelah berpindah lewat "Switch note".
 - Diuji: Electron asli di Linux (Xvfb) dengan backend TIRUAN (start tersembunyi, buka/tutup jendela utama, restart, posisi).
 - BELUM diuji: backend Spring asli, ikon tray dan menunya di Windows, jalan otomatis setelah restart laptop, dan build installer beserta `installer.nsh`.
+
+## Pemeriksaan nama aplikasi
+- Konfigurasi nama pada electron-builder.yml, electron/main.js dan HTML diperiksa. Nama belum diubah.
+- Git awal bersih. Batas harian tidak tersedia, hanya jendela 30 hari.
+- Jika nama baru ditentukan, perbarui nama tampilan dan installer lalu verifikasi build.
+
+## Penggantian nama DeskNote
+- Nama tampilan, judul jendela, tray, metadata frontend, dokumentasi, dan nama installer diubah menjadi DeskNote.
+- ID aplikasi, nama IPC, registrasi autostart, dan lokasi data StickyDesk dipertahankan untuk kompatibilitas. Instalasi paket memakai folder data lama secara eksplisit.
+- Pemeriksaan sintaks Node dan git diff --check berhasil. Tes lifecycle dilewati karena variabel JAR pengujian tidak tersedia. Installer baru dan migrasi instalasi belum diuji.
+- Berikutnya jalankan npm run dist:win dari src/frontend dan uji pembukaan data lama pada instalasi Windows.
+
+## Pemeriksaan build DeskNote
+- JDK 25 ditemukan di C:\Program Files\Java\jdk-25 dan Maven di C:\Program Files\Apache NetBeans\java\maven\bin.
+- Dengan JAVA_HOME dan PATH sesi diatur, kompilasi Maven berhasil. Tes API tidak selesai dalam sesi ini setelah peringatan attach JVM dan build dihentikan. Installer belum dihasilkan.
+- Pemanggilan PowerShell dari npm juga melaporkan AuthorizationManager check failed di lingkungan agen. Jalankan build langsung dari PowerShell lokal dan periksa hasil tes sebelum menginstal.
+- Batas harian penggunaan tidak tersedia dari layanan.
+
+## Target platform DeskNote
+- Konfigurasi saat ini hanya menyiapkan installer Windows NSIS x64. Linux pernah diuji dengan backend tiruan menurut catatan sebelumnya. Paket Linux/macOS belum dikonfigurasi atau diverifikasi.
+- Tidak ada perubahan kode pada pemeriksaan ini. Batas harian penggunaan tidak tersedia.
