@@ -252,3 +252,9 @@ Tinjau konfigurasi dan implementasi yang ada, jalankan pengujian yang tersedia, 
 - Installer belum dipasang pada aplikasi pengguna. Paket tidak ditandatangani dan instalasi upgrade belum diuji.
 - Langkah berikutnya kirim perubahan sumber ke origin/main, lalu tutup DeskNote lewat tray dan jalankan installer untuk memperbarui instalasi.
 - Batas harian Codex tidak dilaporkan, hanya jendela 30 hari.
+
+## Publikasi 0.1.1
+
+- Commit 9896f4d berhasil dikirim ke origin/main. HEAD dan origin/main cocok setelah push.
+- Installer Windows dibuat di src/frontend/dist/DeskNote-Setup.exe. Perintah membuka installer berhasil dijalankan. Penyelesaian instalasi oleh pengguna belum dikonfirmasi.
+- Berikutnya pastikan versi terpasang menunjukkan 0.1.1 dan catatan lama tetap tersedia.
