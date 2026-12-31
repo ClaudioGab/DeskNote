@@ -216,3 +216,39 @@ Tinjau konfigurasi dan implementasi yang ada, jalankan pengujian yang tersedia, 
 ## Publikasi DeskNote
 - Commit 6d73f55 berhasil dikirim ke origin/main. GitHub melaporkan repositori pindah ke https://github.com/ClaudioGab/DeskNote.git. URL remote lokal masih memakai alamat lama.
 - Berikutnya verifikasi status sinkronisasi dan gunakan URL baru untuk remote lokal. Installer belum dibuat pada sesi ini.
+
+## Optimasi navigasi dan kalender
+
+- src/frontend/src/js/services/calendarService.js kini membangun indeks tanggal sekali per revisi data. Tampilan bulanan sebelumnya memindai semua catatan dan event untuk setiap sel tanggal.
+- storageRepository.js menyediakan nomor revisi dan menaikkannya setelah pemuatan ulang. app.js menggunakan kembali elemen halaman saat berpindah menu dengan data dan pilihan tampilan yang sama, serta mengabaikan klik menu aktif.
+- Terverifikasi: tes Node node --test src/frontend/test/calendar-index.test.js lulus, termasuk pemakaian indeks ulang dan pembaruan saat revisi berubah. Pemeriksaan sintaks JavaScript dan git diff --check lulus.
+- Uji navigasi Electron melalui src/frontend/test/navigation-smoke.cjs belum berhasil dijalankan. Proses Electron berhenti tanpa keluaran di lingkungan ini. Dampak waktu navigasi di aplikasi Windows belum diukur.
+- Berikutnya jalankan src/frontend/node_modules/.bin/electron.cmd src/frontend/test/navigation-smoke.cjs dari akar proyek di Windows untuk memeriksa penggunaan ulang tampilan dengan 1.000 catatan. Uji juga navigasi dan perubahan catatan pada aplikasi asli.
+- Batas harian Codex tidak dilaporkan. Layanan hanya menampilkan jendela 30 hari.
+
+## Pilihan tanggal dan tampilan jam
+
+- Pengguna melaporkan tes navigasi sebelumnya berhasil dengan 1.000 catatan dan navigationMs 39. Angka ini berasal dari laporan pengguna.
+- Kotak tanggal pada tampilan bulanan kini memiliki outline saat dipilih. Tombol Open day pada tanggal terpilih membuka tampilan harian.
+- Pemilih jam di editor catatan dan kalender kini memakai bidang ber-outline, ikon jam, dan pilihan jam/menit 24 jam. Input tanggal juga mendapat outline dan fokus yang lebih jelas.
+- Pemeriksaan sintaks JavaScript, tes indeks kalender, dan git diff --check berhasil. Tampilan visual dan interaksi pemilih jam belum diuji langsung di Electron dalam sesi ini.
+- Berikutnya jalankan npm start dari src/frontend, pilih tanggal kalender, buka Open day, lalu coba mengisi dan menghapus jam pada editor catatan serta menyimpan event.
+- Batas harian Codex tidak dilaporkan, hanya jendela 30 hari.
+
+## Popup tanggal dan jam
+
+- Atas persetujuan pengguna, perubahan outline pada kotak kalender utama dan pemilih jam versi dua dropdown sebelumnya dikembalikan.
+- src/frontend/src/js/ui/timePicker.js menyediakan popup tanggal dengan navigasi bulan, Today, dan Clear bila opsional. Popup jam menyediakan dua kolom scroll 00–23 dan 00–59, tanpa AM/PM.
+- Bidang jam kosong menampilkan --:-- tanpa panah. Pemilih dipasang pada editor Notes dan Calendar melalui noteModal.js dan eventModal.js. CSS berada di src/frontend/src/css/modal.css.
+- Pemeriksaan sintaks JavaScript, tes indeks kalender, dan git diff --check berhasil. Interaksi dan tampilan popup belum diverifikasi langsung di Electron.
+- Berikutnya jalankan npm start dari src/frontend, uji pemilihan tanggal, jam, menit, Clear, serta simpan dan buka kembali catatan dan event.
+- Batas harian Codex tidak dilaporkan. Layanan hanya menampilkan jendela 30 hari.
+
+## Rilis desktop 0.1.1
+
+- Versi frontend dinaikkan ke 0.1.1 untuk pembaruan installer Windows.
+- Build scripts/build-windows.ps1 berhasil dengan 18 tes Maven lulus. Installer tersedia di src/frontend/dist/DeskNote-Setup.exe dan tidak disimpan di Git.
+- Tes Electron dengan data dummy melalui test/picker-smoke.cjs menghasilkan PICKER_SMOKE_OK untuk pemilihan tanggal, jam 15:42, dan Clear. Tes indeks kalender juga lulus.
+- Installer belum dipasang pada aplikasi pengguna. Paket tidak ditandatangani dan instalasi upgrade belum diuji.
+- Langkah berikutnya kirim perubahan sumber ke origin/main, lalu tutup DeskNote lewat tray dan jalankan installer untuk memperbarui instalasi.
+- Batas harian Codex tidak dilaporkan, hanya jendela 30 hari.

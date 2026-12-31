@@ -1,6 +1,6 @@
 {
   "name": "stickydesk-frontend",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "DeskNote minimalist desktop sticky notes, tasks, and calendar frontend",
   "main": "electron/main.js",
   "scripts": {

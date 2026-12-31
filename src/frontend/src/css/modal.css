@@ -349,3 +349,192 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Custom date and time pickers */
+.picker-field {
+  position: relative;
+}
+
+.picker-native {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.picker-trigger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 11px;
+  border: 1px solid var(--border-medium);
+  border-radius: 10px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  text-align: left;
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.picker-trigger:hover,
+.picker-trigger[aria-expanded="true"] {
+  border-color: var(--accent-event);
+}
+
+.picker-trigger:focus-visible {
+  outline: 2px solid var(--accent-event);
+  outline-offset: 2px;
+}
+
+.picker-trigger:disabled,
+.picker-placeholder {
+  color: var(--text-muted);
+}
+
+.picker-trigger:disabled {
+  opacity: 0.6;
+}
+
+.picker-icon,
+.picker-icon svg {
+  display: inline-flex;
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  color: var(--accent-event);
+}
+
+.picker-popup {
+  position: fixed;
+  z-index: 1100;
+  width: min(300px, calc(100vw - 16px));
+  max-height: calc(100vh - 16px);
+  overflow: auto;
+  padding: 12px;
+  border: 1px solid var(--border-medium);
+  border-radius: 14px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-popover);
+}
+
+.picker-date-header,
+.picker-footer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.picker-date-header strong {
+  flex: 1;
+  font-size: 14px;
+}
+
+.picker-nav {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--border-medium);
+  border-radius: 7px;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.picker-date-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+  margin: 10px 0;
+}
+
+.picker-weekday,
+.picker-day {
+  display: grid;
+  place-items: center;
+  min-height: 30px;
+  font-size: 12px;
+}
+
+.picker-weekday,
+.picker-day.is-outside {
+  color: var(--text-muted);
+}
+
+.picker-day {
+  border: 1px solid transparent;
+  border-radius: 7px;
+}
+
+.picker-day.is-today {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.picker-day.is-selected,
+.picker-time-option.is-selected {
+  border-color: var(--accent-event);
+  color: var(--accent-event);
+  font-weight: 700;
+}
+
+.picker-nav:hover,
+.picker-day:hover,
+.picker-time-option:hover,
+.picker-link:hover {
+  background: var(--bg-hover);
+}
+
+.picker-footer {
+  justify-content: space-between;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 8px;
+  margin-top: 8px;
+}
+
+.picker-link {
+  padding: 5px 8px;
+  border-radius: 6px;
+  color: var(--accent-event);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.picker-time-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.picker-time-group strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.picker-time-list {
+  position: relative;
+  height: min(180px, 35vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px;
+  border: 1px solid var(--border-medium);
+  border-radius: 9px;
+}
+
+.picker-time-option {
+  display: block;
+  width: 100%;
+  padding: 7px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.picker-popup button:focus-visible {
+  outline: 2px solid var(--accent-event);
+  outline-offset: -2px;
+}

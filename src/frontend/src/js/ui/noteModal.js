@@ -143,6 +143,8 @@
     deadlineInput.value = draft.deadline;
     timeInput.value = draft.deadlineTime;
     timeInput.disabled = !draft.deadline;
+    const datePicker = global.StickyDesk.TimePicker.enhanceDateInput(deadlineInput);
+    const timePicker = global.StickyDesk.TimePicker.enhanceTimeInput(timeInput);
     if (completedCheckbox) completedCheckbox.checked = draft.completed;
 
     function syncHeaderTint() {
@@ -331,6 +333,7 @@
         timeInput.value = '';
         draft.deadlineTime = '';
       }
+      timePicker.sync();
     });
 
     timeInput.addEventListener('change', (e) => {
@@ -343,6 +346,8 @@
       deadlineInput.value = '';
       timeInput.value = '';
       timeInput.disabled = true;
+      datePicker.sync();
+      timePicker.sync();
     });
 
     if (completedCheckbox) {

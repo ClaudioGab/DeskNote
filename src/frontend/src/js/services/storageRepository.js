@@ -87,6 +87,10 @@
   const StorageRepository = {
     mode: 'rest-api',
 
+    getRevision() {
+      return revision;
+    },
+
     getNotes() {
       return cache.notes.slice();
     },
@@ -109,6 +113,7 @@
         cache.notes = [...active, ...deleted].map(noteFromApi);
         keep.forEach(putNote);
         cache.events = events.map(eventFromApi);
+        revision += 1;
         return;
       }
     },

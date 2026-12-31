@@ -25,6 +25,16 @@
     return new Date(y, m - 1, d, 12, 0, 0, 0);
   }
 
+  let indexedRevision = -1;
+  let itemsByDate = new Map();
+
+  function compareCalendarItems(a, b) {
+    if (a.allDay !== b.allDay) return a.allDay ? -1 : 1;
+    if (a.time && b.time && a.time !== b.time) return a.time.localeCompare(b.time);
+    if (a.kind !== b.kind) return a.kind === 'event' ? -1 : 1;
+    return a.title.localeCompare(b.title);
+  }
+
   const CalendarService = {
     toIsoDateString,
     parseIsoDate,
@@ -70,50 +80,40 @@
       return global.StickyDesk.StorageRepository.deleteEvent(eventId);
     },
 
-    /**
-     * Returns unified items for a given date (`YYYY-MM-DD`):
-     * - Note tasks with matching `deadline` (excludes deleted notes)
-     * - Standalone calendar events on matching `date`
-     */
+    // Build the date index once per storage revision, including after a reload.
     getItemsForDate(isoDate) {
-      const activeNotes = global.StickyDesk.NoteService.getActiveNotes();
-      const tasks = activeNotes
-        .filter((note) => note.deadline === isoDate)
-        .map((note) => ({
-          kind: 'task',
-          id: note.id,
-          title: note.title || (note.type === 'todo' ? 'Checklist Note' : note.content.slice(0, 42) || 'Untitled Note'),
-          date: note.deadline,
-          time: note.deadlineTime || '',
-          allDay: !note.deadlineTime,
-          completed: Boolean(note.completed),
-          color: note.color,
-          note
-        }));
-
-      const events = this.getAllEvents()
-        .filter((ev) => ev.date === isoDate)
-        .map((ev) => ({
-          kind: 'event',
-          id: ev.id,
-          title: ev.title,
-          date: ev.date,
-          time: ev.allDay ? '' : (ev.startTime || ''),
-          endTime: ev.allDay ? '' : (ev.endTime || ''),
-          allDay: Boolean(ev.allDay || !ev.startTime),
-          color: ev.color || '#4D6A88',
-          event: ev
-        }));
-
-      const combined = [...events, ...tasks];
-      combined.sort((a, b) => {
-        if (a.allDay !== b.allDay) return a.allDay ? -1 : 1;
-        if (a.time && b.time && a.time !== b.time) return a.time.localeCompare(b.time);
-        if (a.kind !== b.kind) return a.kind === 'event' ? -1 : 1;
-        return a.title.localeCompare(b.title);
-      });
-
-      return combined;
+      const repository = global.StickyDesk.StorageRepository;
+      const revision = repository.getRevision();
+      if (revision !== indexedRevision) {
+        const next = new Map();
+        function add(item) {
+          if (!next.has(item.date)) next.set(item.date, []);
+          next.get(item.date).push(item);
+        }
+        for (const note of global.StickyDesk.NoteService.getActiveNotes()) {
+          if (!note.deadline) continue;
+          add({
+            kind: 'task', id: note.id,
+            title: note.title || (note.type === 'todo' ? 'Checklist Note' : (note.content || '').slice(0, 42) || 'Untitled Note'),
+            date: note.deadline, time: note.deadlineTime || '',
+            allDay: !note.deadlineTime, completed: Boolean(note.completed),
+            color: note.color, note
+          });
+        }
+        for (const ev of repository.getEvents()) {
+          add({
+            kind: 'event', id: ev.id, title: ev.title, date: ev.date,
+            time: ev.allDay ? '' : (ev.startTime || ''),
+            endTime: ev.allDay ? '' : (ev.endTime || ''),
+            allDay: Boolean(ev.allDay || !ev.startTime),
+            color: ev.color || '#4D6A88', event: ev
+          });
+        }
+        for (const items of next.values()) items.sort(compareCalendarItems);
+        itemsByDate = next;
+        indexedRevision = revision;
+      }
+      return (itemsByDate.get(isoDate) || []).slice();
     }
   };
 

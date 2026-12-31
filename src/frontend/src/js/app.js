@@ -216,10 +216,37 @@
       }
     }
 
+    // Keep detached pages for navigation while their underlying data is unchanged.
+    const pageCache = new Map();
+    let renderedPage = null;
+    function pageKey() {
+      if (state.view === 'notes') return JSON.stringify(['notes', state.statusFilter, state.colorFilter, state.sortBy, CalendarService.toIsoDateString(new Date())]);
+      if (state.view === 'calendar') return JSON.stringify(['calendar', state.calendarMode, CalendarService.toIsoDateString(state.calendarDate), CalendarService.toIsoDateString(new Date())]);
+      return 'deleted';
+    }
+
     function renderAll() {
+      const revision = StorageRepository.getRevision();
+      const key = pageKey();
       const counts = NoteService.getCounts();
       Sidebar.updateSidebar(state, counts);
       renderWorkspaceHeader(counts);
+
+      if (renderedPage && renderedPage.revision !== revision) pageCache.clear();
+      if (renderedPage && renderedPage.revision === revision && renderedPage.view !== state.view) {
+        pageCache.set(renderedPage.view, {
+          key: renderedPage.key,
+          nodes: Array.from(contentEl.childNodes)
+        });
+      }
+      const cached = pageCache.get(state.view);
+      if (cached && cached.key === key && renderedPage && renderedPage.view !== state.view) {
+        contentEl.replaceChildren(...cached.nodes);
+        pageCache.delete(state.view);
+        renderedPage = { view: state.view, key, revision };
+        return;
+      }
+      pageCache.delete(state.view);
 
       if (state.view === 'notes') {
         NotesView.renderNotesView(contentEl, state, {
@@ -312,12 +339,14 @@
           }
         });
       }
+      renderedPage = { view: state.view, key, revision };
     }
 
     // Initialize Sidebar Navigation
     Sidebar.initSidebar({
       onNewNote: () => handleCreateNote(),
       onNavigate(view, statusFilter = 'all') {
+        if (state.view === view && (view !== 'notes' || state.statusFilter === statusFilter)) return;
         state.view = view;
         if (view === 'notes') {
           state.statusFilter = statusFilter;

@@ -213,6 +213,12 @@
     eventAllDayCheck.checked = state.allDay;
     eventStartInput.value = initialStartTime;
     eventEndInput.value = initialEndTime;
+    for (const input of [taskDateInput, eventDateInput]) {
+      global.StickyDesk.TimePicker.enhanceDateInput(input);
+    }
+    for (const input of [taskTimeInput, eventStartInput, eventEndInput]) {
+      global.StickyDesk.TimePicker.enhanceTimeInput(input);
+    }
     eventLocationInput.value = event ? (event.location || '') : '';
     eventNotesInput.value = event ? (event.notes || '') : '';
 
